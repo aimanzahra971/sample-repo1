@@ -1,0 +1,6 @@
+/* Basic styles for the contact manager */
+body {
+  background: #f8f9fa;
+}
+#contacts-table td, #contacts-table th { vertical-align: middle; }
+#empty-note { margin-top: .5rem; }
