@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1100px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #1e3c72;
+            margin-bottom: 8px;
+        }
+
+        .form-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        input, select, button {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #1e3c72;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s ease;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #16305a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #1e3c72;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .delete-btn {
+            background-color: #e74c3c;
+        }
+
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Attendance Management System</h1>
+        <p>Manage and Track Student Attendance Professionally</p>
+    </div>
+
+    <div class="form-section">
+        <input type="text" id="studentName" placeholder="Student Name">
+        <input type="text" id="studentID" placeholder="Student ID">
+        <input type="date" id="attendanceDate">
+        <select id="status">
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+        <button onclick="addAttendance()">Add Attendance</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Student ID</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="attendanceList">
+        </tbody>
+    </table>
+
+    <div class="footer">
+        © 2026 Attendance Management App | Designed Professionally
+    </div>
+</div>
+
+<script>
+    let attendanceData = [];
+
+    function addAttendance() {
+        const name = document.getElementById('studentName').value.trim();
+        const id = document.getElementById('studentID').value.trim();
+        const date = document.getElementById('attendanceDate').value;
+        const status = document.getElementById('status').value;
+
+        if (!name || !id || !date) {
+            alert('Please fill all fields');
+            return;
+        }
+
+        const attendanceRecord = {
+            name,
+            id,
+            date,
+            status
+        };
+
+        attendanceData.push(attendanceRecord);
+        displayAttendance();
+        clearFields();
+    }
+
+    function displayAttendance() {
+        const list = document.getElementById('attendanceList');
+        list.innerHTML = '';
+
+        attendanceData.forEach((record, index) => {
+            const row = `
+                <tr>
+                    <td>${record.name}</td>
+                    <td>${record.id}</td>
+                    <td>${record.date}</td>
+                    <td>${record.status}</td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteAttendance(${index})">Delete</button>
+                    </td>
+                </tr>
+            `;
+            list.innerHTML += row;
+        });
+    }
+
+    function deleteAttendance(index) {
+        attendanceData.splice(index, 1);
+        displayAttendance();
+    }
+
+    function clearFields() {
+        document.getElementById('studentName').value = '';
+        document.getElementById('studentID').value = '';
+        document.getElementById('attendanceDate').value = '';
+    }
+</script>
+
+</body>
+</html>
