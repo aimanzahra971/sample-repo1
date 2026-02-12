@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.min.css">
+    <style>
+      /* Global Styles */
+      body {
+         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+         background-color: #f5f5f5;
+         margin: 0;
+         padding: 0;
+      }
+
+      .navbar {
+         box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+
+      .container-fluid {
+         padding: 0;
+      }
+
+      .row {
+         margin: 0;
+      }
+
+      /* Form Panel */
+      .form-panel {
+         height: 100vh;
+         overflow-y: auto;
+         background-color: #ffffff;
+         box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+      }
+
+      .form-panel::-webkit-scrollbar {
+         width: 8px;
+      }
+
+      .form-panel::-webkit-scrollbar-track {
+         background: #f1f1f1;
+      }
+
+      .form-panel::-webkit-scrollbar-thumb {
+         background: #888;
+         border-radius: 4px;
+      }
+
+      .form-panel::-webkit-scrollbar-thumb:hover {
+         background: #555;
+      }
+
+      /* Preview Panel */
+      .preview-panel {
+         height: 100vh;
+         overflow-y: auto;
+         background-color: #e9ecef;
+         padding: 20px;
+      }
+
+      .preview-container {
+         background: white;
+         min-height: 297mm;
+         width: 210mm;
+         margin: 0 auto;
+         box-shadow: 0 0 10px rgba(0,0,0,0.1);
+         padding: 20mm;
+      }
+
+      /* Profile Picture */
+      .profile-pic-container {
+         text-align: center;
+      }
+
+      .profile-pic {
+         width: 150px;
+         height: 150px;
+         border-radius: 50%;
+         object-fit: cover;
+         border: 3px solid #0d6efd;
+      }
+
+      /* Section Items */
+      .section-item {
+         border: 1px solid #dee2e6;
+         border-radius: 8px;
+         padding: 15px;
+         margin-bottom: 15px;
+         background-color: #f8f9fa;
+         position: relative;
+      }
+
+      .section-item .btn-delete {
+         position: absolute;
+         top: 10px;
+         right: 10px;
+      }
+
+      .rich-text-toolbar {
+         margin-bottom: 10px;
+         padding: 5px;
+         background-color: #e9ecef;
+         border-radius: 4px;
+      }
+
+      .rich-text-toolbar button {
+         margin-right: 5px;
+      }
+
+      /* Template Styles */
+
+      /* Modern Template */
+      .template-modern .resume-header {
+         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+         color: white;
+         padding: 30px;
+         margin: -20mm -20mm 20px -20mm;
+         text-align: center;
+      }
+
+      .template-modern .profile-photo {
+         width: 120px;
+         height: 120px;
+         border-radius: 50%;
+         border: 4px solid white;
+         object-fit: cover;
+         margin-bottom: 15px;
+      }
+
+      .template-modern h1 {
+         font-size: 32px;
+         margin-bottom: 10px;
+         font-weight: 700;
+      }
+
+      .template-modern .contact-info {
+         display: flex;
+         justify-content: center;
+         flex-wrap: wrap;
+         gap: 15px;
+         margin-top: 15px;
+      }
+
+      .template-modern .contact-item {
+         display: flex;
+         align-items: center;
+         gap: 5px;
+      }
+
+      .template-modern .section-title {
+         color: #667eea;
+         border-bottom: 3px solid #667eea;
+         padding-bottom: 8px;
+         margin-bottom: 15px;
+         font-size: 20px;
+         font-weight: 600;
+      }
+
+      .template-modern .entry {
+         margin-bottom: 20px;
+      }
+
+      .template-modern .entry-header {
+         display: flex;
+         justify-content: space-between;
+         margin-bottom: 8px;
+      }
+
+      .template-modern .entry-title {
+         font-weight: 600;
+         font-size: 16px;
+      }
+
+      .template-modern .entry-subtitle {
+         color: #666;
+         font-style: italic;
+      }
+
+      .template-modern .entry-date {
+         color: #888;
+         font-size: 14px;
+      }
+
+      .template-modern .skills-grid {
+         display: grid;
+         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+         gap: 10px;
+      }
+
+      .template-modern .skill-item {
+         background: #f0f0f0;
+         padding: 8px 12px;
+         border-radius: 20px;
+         text-align: center;
+         font-size: 14px;
+      }
+
+      /* Simple Template */
+      .template-simple {
+         font-family: 'Times New Roman', serif;
+      }
+
+      .template-simple .resume-header {
+         text-align: center;
+         border-bottom: 2px solid #000;
+         padding-bottom: 15px;
+         margin-bottom: 20px;
+      }
+
+      .template-simple .profile-photo {
+         width: 100px;
+         height: 100px;
+         border-radius: 50%;
+         object-fit: cover;
+         margin-bottom: 10px;
+      }
+
+      .template-simple h1 {
+         font-size: 28px;
+         margin-bottom: 5px;
+         font-weight: bold;
+      }
+
+      .template-simple .contact-info {
+         display: flex;
+         justify-content: center;
+         flex-wrap: wrap;
+         gap: 10px;
+         font-size: 14px;
+      }
+
+      .template-simple .section-title {
+         font-size: 18px;
+         font-weight: bold;
+         border-bottom: 1px solid #000;
+         margin-bottom: 10px;
+         padding-bottom: 5px;
+         text-transform: uppercase;
+      }
+
+      .template-simple .entry {
+         margin-bottom: 15px;
+      }
+
+      .template-simple .entry-title {
+         font-weight: bold;
+      }
+
+      .template-simple .skills-grid {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 8px;
+      }
+
+      .template-simple .skill-item {
+         display: inline-block;
+      }
+
+      .template-simple .skill-item:not(:last-child):after {
+         content: " •";
+      }
+
+      /* Creative Template */
+      .template-creative {
+         font-family: 'Arial', sans-serif;
+      }
+
+      .template-creative .resume-header {
+         background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+         color: white;
+         padding: 25px;
+         margin: -20mm -20mm 20px -20mm;
+         clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+         padding-bottom: 40px;
+      }
+
+      .template-creative .profile-photo {
+         width: 110px;
+         height: 110px;
+         border-radius: 20px;
+         border: 3px solid white;
+         object-fit: cover;
+         margin-bottom: 10px;
+         transform: rotate(-5deg);
+      }
+
+      .template-creative h1 {
+         font-size: 30px;
+         font-weight: 700;
+      }
+
+      .template-creative .section-title {
+         color: #FF6B6B;
+         font-size: 22px;
+         font-weight: 700;
+         margin-bottom: 15px;
+         position: relative;
+         padding-left: 20px;
+      }
+
+      .template-creative .section-title:before {
+         content: '';
+         position: absolute;
+         left: 0;
+         top: 50%;
+         transform: translateY(-50%);
+         width: 10px;
+         height: 10px;
+         background: #4ECDC4;
+         border-radius: 50%;
+      }
+
+      .template-creative .entry {
+         border-left: 3px solid #4ECDC4;
+         padding-left: 15px;
+         margin-bottom: 20px;
+      }
+
+      .template-creative .skills-grid {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 10px;
+      }
+
+      .template-creative .skill-item {
+         background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+         color: white;
+         padding: 8px 15px;
+         border-radius: 15px;
+         font-size: 14px;
+      }
+
+      /* Professional Template */
+      .template-professional {
+         font-family: 'Georgia', serif;
+         color: #2c3e50;
+      }
+
+      .template-professional .resume-header {
+         background: #2c3e50;
+         color: white;
+         padding: 25px;
+         margin: -20mm -20mm 20px -20mm;
+      }
+
+      .template-professional .profile-photo {
+         width: 100px;
+         height: 100px;
+         border-radius: 5px;
+         border: 2px solid white;
+         object-fit: cover;
+         margin-bottom: 10px;
+      }
+
+      .template-professional h1 {
+         font-size: 30px;
+         margin-bottom: 5px;
+      }
+
+      .template-professional .section-title {
+         color: #2c3e50;
+         font-size: 20px;
+         font-weight: 600;
+         border-bottom: 2px solid #3498db;
+         padding-bottom: 5px;
+         margin-bottom: 15px;
+      }
+
+      .template-professional .entry {
+         margin-bottom: 18px;
+         padding-left: 15px;
+         border-left: 2px solid #ecf0f1;
+      }
+
+      .template-professional .entry-title {
+         color: #2c3e50;
+         font-weight: 600;
+         font-size: 16px;
+      }
+
+      .template-professional .skills-grid {
+         display: grid;
+         grid-template-columns: repeat(2, 1fr);
+         gap: 10px;
+      }
+
+      .template-professional .skill-item {
+         background: #ecf0f1;
+         padding: 10px;
+         border-left: 3px solid #3498db;
+      }
+
+      /* Minimal Template */
+      .template-minimal {
+         font-family: 'Helvetica Neue', sans-serif;
+      }
+
+      .template-minimal .resume-header {
+         margin-bottom: 30px;
+         padding-bottom: 15px;
+         border-bottom: 1px solid #ddd;
+      }
+
+      .template-minimal .profile-photo {
+         width: 80px;
+         height: 80px;
+         border-radius: 50%;
+         object-fit: cover;
+         float: left;
+         margin-right: 20px;
+      }
+
+      .template-minimal h1 {
+         font-size: 26px;
+         margin-bottom: 5px;
+         font-weight: 300;
+      }
+
+      .template-minimal .contact-info {
+         font-size: 13px;
+         color: #666;
+      }
+
+      .template-minimal .section-title {
+         font-size: 16px;
+         font-weight: 400;
+         margin-bottom: 12px;
+         padding-bottom: 5px;
+         border-bottom: 1px solid #000;
+         letter-spacing: 2px;
+         text-transform: uppercase;
+      }
+
+      .template-minimal .entry {
+         margin-bottom: 15px;
+      }
+
+      .template-minimal .entry-title {
+         font-weight: 500;
+      }
+
+      .template-minimal .skills-grid {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 15px;
+      }
+
+      .template-minimal .skill-item {
+         font-size: 14px;
+         color: #333;
+      }
+
+      /* Common Preview Styles */
+      .resume-section {
+         margin-bottom: 25px;
+      }
+
+      .contact-item i {
+         margin-right: 5px;
+      }
+
+      .entry-description {
+         margin-top: 8px;
+         line-height: 1.6;
+      }
+
+      .entry-description ul {
+         margin: 5px 0;
+         padding-left: 20px;
+      }
+
+      /* Responsive */
+      @media (max-width: 991px) {
+         .preview-panel {
+            height: auto;
+            min-height: 100vh;
+         }
+         
+         .preview-container {
+            width: 100%;
+            padding: 15px;
+         }
+      }
+
+      @media print {
+         .preview-container {
+            box-shadow: none;
+            margin: 0;
+            padding: 0;
+         }
+      }
+
+      /* Empty State */
+      .empty-state {
+         text-align: center;
+         padding: 30px;
+         color: #999;
+      }
+
+      .empty-state i {
+         font-size: 48px;
+         margin-bottom: 15px;
+      }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-file-earmark-text"></i> Resume Builder
+            </span>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Left Panel - Form -->
+            <div class="col-lg-6 form-panel">
+                <div class="p-4">
+                    <!-- Template Selection -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="bi bi-palette"></i> Choose Template</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="template" id="modern" value="modern" checked>
+                                <label class="btn btn-outline-primary" for="modern">Modern</label>
+                                
+                                <input type="radio" class="btn-check" name="template" id="simple" value="simple">
+                                <label class="btn btn-outline-primary" for="simple">Simple</label>
+                                
+                                <input type="radio" class="btn-check" name="template" id="creative" value="creative">
+                                <label class="btn btn-outline-primary" for="creative">Creative</label>
+                                
+                                <input type="radio" class="btn-check" name="template" id="professional" value="professional">
+                                <label class="btn btn-outline-primary" for="professional">Professional</label>
+                                
+                                <input type="radio" class="btn-check" name="template" id="minimal" value="minimal">
+                                <label class="btn btn-outline-primary" for="minimal">Minimal</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Information -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="bi bi-person"></i> Personal Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-md-12 text-center mb-3">
+                                    <div class="profile-pic-container">
+                                        <img id="profilePicPreview" src="https://via.placeholder.com/150" alt="Profile" class="profile-pic">
+                                        <label for="profilePic" class="btn btn-sm btn-primary mt-2">
+                                            <i class="bi bi-upload"></i> Upload Photo
+                                        </label>
+                                        <input type="file" id="profilePic" accept="image/*" style="display: none;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" placeholder="John Doe">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" placeholder="+1 234 567 8900">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" placeholder="john@example.com">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label">Address</label>
+                                    <input type="text" class="form-control" id="address" placeholder="City, Country">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">LinkedIn Profile</label>
+                                    <input type="url" class="form-control" id="linkedin" placeholder="linkedin.com/in/johndoe">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">GitHub Profile</label>
+                                    <input type="url" class="form-control" id="github" placeholder="github.com/johndoe">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label">Portfolio Website</label>
+                                    <input type="url" class="form-control" id="portfolio" placeholder="www.johndoe.com">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education Section -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="bi bi-mortarboard"></i> Education</h5>
+                            <button class="btn btn-sm btn-light" onclick="addEducation()">
+                                <i class="bi bi-plus-circle"></i> Add
+                            </button>
+                        </div>
+                        <div class="card-body" id="educationList"></div>
+                    </div>
+
+                    <!-- Work Experience Section -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="bi bi-briefcase"></i> Work Experience</h5>
+                            <button class="btn btn-sm btn-light" onclick="addWorkExperience()">
+                                <i class="bi bi-plus-circle"></i> Add
+                            </button>
+                        </div>
+                        <div class="card-body" id="workExperienceList"></div>
+                    </div>
+
+                    <!-- Skills Section -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="bi bi-gear"></i> Skills</h5>
+                            <button class="btn btn-sm btn-light" onclick="addSkill()">
+                                <i class="bi bi-plus-circle"></i> Add
+                            </button>
+                        </div>
+                        <div class="card-body" id="skillsList"></div>
+                    </div>
+
+                    <!-- Projects Section -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="bi bi-code-square"></i> Projects</h5>
+                            <button class="btn btn-sm btn-light" onclick="addProject()">
+                                <i class="bi bi-plus-circle"></i> Add
+                            </button>
+                        </div>
+                        <div class="card-body" id="projectsList"></div>
+                    </div>
+
+                    <!-- Certifications Section -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="bi bi-award"></i> Certifications</h5>
+                            <button class="btn btn-sm btn-light" onclick="addCertification()">
+                                <i class="bi bi-plus-circle"></i> Add
+                            </button>
+                        </div>
+                        <div class="card-body" id="certificationsList"></div>
+                    </div>
+
+                    <!-- Achievements Section -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="bi bi-trophy"></i> Achievements</h5>
+                            <button class="btn btn-sm btn-light" onclick="addAchievement()">
+                                <i class="bi bi-plus-circle"></i> Add
+                            </button>
+                        </div>
+                        <div class="card-body" id="achievementsList"></div>
+                    </div>
+
+                    <!-- Languages Section -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="bi bi-translate"></i> Languages</h5>
+                            <button class="btn btn-sm btn-light" onclick="addLanguage()">
+                                <i class="bi bi-plus-circle"></i> Add
+                            </button>
+                        </div>
+                        <div class="card-body" id="languagesList"></div>
+                    </div>
+
+                    <!-- Hobbies Section -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="bi bi-heart"></i> Hobbies (Optional)</h5>
+                            <button class="btn btn-sm btn-light" onclick="addHobby()">
+                                <i class="bi bi-plus-circle"></i> Add
+                            </button>
+                        </div>
+                        <div class="card-body" id="hobbiesList"></div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2 mb-4">
+                        <button class="btn btn-success btn-lg" onclick="downloadPDF()">
+                            <i class="bi bi-download"></i> Download as PDF
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearAll()">
+                            <i class="bi bi-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Preview -->
+            <div class="col-lg-6 preview-panel">
+                <div class="preview-container" id="resumePreview">
+                    <!-- Preview content will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+      // Global data object to store resume information
+      let resumeData = {
+         personal: {
+            fullName: '',
+            phone: '',
+            email: '',
+            address: '',
+            linkedin: '',
+            github: '',
+            portfolio: '',
+            profilePic: ''
+         },
+         education: [],
+         workExperience: [],
+         skills: [],
+         projects: [],
+         certifications: [],
+         achievements: [],
+         languages: [],
+         hobbies: []
+      };
+
+      let currentTemplate = 'modern';
+
+      // Initialize the application
+      document.addEventListener('DOMContentLoaded', function() {
+         initializeEventListeners();
+         updatePreview();
+      });
+
+      // Initialize all event listeners
+      function initializeEventListeners() {
+         // Personal information listeners
+         document.getElementById('fullName').addEventListener('input', (e) => {
+            resumeData.personal.fullName = e.target.value;
+            updatePreview();
+         });
+         
+         document.getElementById('phone').addEventListener('input', (e) => {
+            resumeData.personal.phone = e.target.value;
+            updatePreview();
+         });
+         
+         document.getElementById('email').addEventListener('input', (e) => {
+            resumeData.personal.email = e.target.value;
+            updatePreview();
+         });
+         
+         document.getElementById('address').addEventListener('input', (e) => {
+            resumeData.personal.address = e.target.value;
+            updatePreview();
+         });
+         
+         document.getElementById('linkedin').addEventListener('input', (e) => {
+            resumeData.personal.linkedin = e.target.value;
+            updatePreview();
+         });
+         
+         document.getElementById('github').addEventListener('input', (e) => {
+            resumeData.personal.github = e.target.value;
+            updatePreview();
+         });
+         
+         document.getElementById('portfolio').addEventListener('input', (e) => {
+            resumeData.personal.portfolio = e.target.value;
+            updatePreview();
+         });
+         
+         // Profile picture upload
+         document.getElementById('profilePic').addEventListener('change', handleProfilePicUpload);
+         
+         // Template selection
+         document.querySelectorAll('input[name="template"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                  currentTemplate = e.target.value;
+                  updatePreview();
+            });
+         });
+      }
+
+      // Handle profile picture upload
+      function handleProfilePicUpload(e) {
+         const file = e.target.files[0];
+         if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                  resumeData.personal.profilePic = event.target.result;
+                  document.getElementById('profilePicPreview').src = event.target.result;
+                  updatePreview();
+            };
+            reader.readAsDataURL(file);
+         }
+      }
+
+      // Add Education Entry
+      function addEducation() {
+         const id = Date.now();
+         const entry = {
+            id: id,
+            degree: '',
+            institution: '',
+            startDate: '',
+            endDate: '',
+            description: ''
+         };
+         
+         resumeData.education.push(entry);
+         renderEducationForm(entry);
+         updatePreview();
+      }
+
+      function renderEducationForm(entry) {
+         const html = `
+            <div class="section-item" id="education-${entry.id}">
+                  <button class="btn btn-sm btn-danger btn-delete" onclick="deleteEducation(${entry.id})">
+                     <i class="bi bi-trash"></i>
+                  </button>
+                  <div class="mb-2">
+                     <label class="form-label">Degree/Certificate</label>
+                     <input type="text" class="form-control" value="${entry.degree}" 
+                        onchange="updateEducation(${entry.id}, 'degree', this.value)">
+                  </div>
+                  <div class="mb-2">
+                     <label class="form-label">Institution</label>
+                     <input type="text" class="form-control" value="${entry.institution}"
+                        onchange="updateEducation(${entry.id}, 'institution', this.value)">
+                  </div>
+                  <div class="row mb-2">
+                     <div class="col-md-6">
+                        <label class="form-label">Start Date</label>
+                        <input type="month" class="form-control" value="${entry.startDate}"
+                              onchange="updateEducation(${entry.id}, 'startDate', this.value)">
+                     </div>
+                     <div class="col-md-6">
+                        <label class="form-label">End Date</label>
+                        <input type="month" class="form-control" value="${entry.endDate}"
+                              onchange="updateEducation(${entry.id}, 'endDate', this.value)">
+                     </div>
+                  </div>
+                  <div class="mb-2">
+                     <label class="form-label">Description</label>
+                     <div class="rich-text-toolbar">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="formatText(${entry.id}, 'education', 'bold')">
+                              <i class="bi bi-type-bold"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="formatText(${entry.id}, 'education', 'italic')">
+                              <i class="bi bi-type-italic"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="formatText(${entry.id}, 'education', 'insertUnorderedList')">
+                              <i class="bi bi-list-ul"></i>
+                        </button>
+                     </div>
+                     <div contenteditable="true" class="form-control" style="min-height: 100px;" id="education-desc-${entry.id}"
+                        oninput="updateEducation(${entry.id}, 'description', this.innerHTML)">
+                        ${entry.description}
+                     </div>
+                  </div>
+            </div>
+         `;
+         document.getElementById('educationList').insertAdjacentHTML('beforeend', html);
+      }
+
+      function updateEducation(id, field, value) {
+         const entry = resumeData.education.find(e => e.id === id);
+         if (entry) {
+            entry[field] = value;
+            updatePreview();
+         }
+      }
+
+      function deleteEducation(id) {
+         resumeData.education = resumeData.education.filter(e => e.id !== id);
+         document.getElementById(`education-${id}`).remove();
+         updatePreview();
+      }
+
+      // Add Work Experience Entry
+      function addWorkExperience() {
+         const id = Date.now();
+         const entry = {
+            id: id,
+            position: '',
+            company: '',
+            startDate: '',
+            endDate: '',
+            description: ''
+         };
+         
+         resumeData.workExperience.push(entry);
+         renderWorkExperienceForm(entry);
+         updatePreview();
+      }
+
+      function renderWorkExperienceForm(entry) {
+         const html = `
+            <div class="section-item" id="work-${entry.id}">
+                  <button class="btn btn-sm btn-danger btn-delete" onclick="deleteWorkExperience(${entry.id})">
+                     <i class="bi bi-trash"></i>
+                  </button>
+                  <div class="mb-2">
+                     <label class="form-label">Position</label>
+                     <input type="text" class="form-control" value="${entry.position}"
+                        onchange="updateWorkExperience(${entry.id}, 'position', this.value)">
+                  </div>
+                  <div class="mb-2">
+                     <label class="form-label">Company</label>
+                     <input type="text" class="form-control" value="${entry.company}"
+                        onchange="updateWorkExperience(${entry.id}, 'company', this.value)">
+                  </div>
+                  <div class="row mb-2">
+                     <div class="col-md-6">
+                        <label class="form-label">Start Date</label>
+                        <input type="month" class="form-control" value="${entry.startDate}"
+                              onchange="updateWorkExperience(${entry.id}, 'startDate', this.value)">
+                     </div>
+                     <div class="col-md-6">
+                        <label class="form-label">End Date</label>
+                        <input type="month" class="form-control" value="${entry.endDate}"
+                              onchange="updateWorkExperience(${entry.id}, 'endDate', this.value)">
+                     </div>
+                  </div>
+                  <div class="mb-2">
+                     <label class="form-label">Description</label>
+                     <div class="rich-text-toolbar">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="formatText(${entry.id}, 'work', 'bold')">
+                              <i class="bi bi-type-bold"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="formatText(${entry.id}, 'work', 'italic')">
+                              <i class="bi bi-type-italic"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="formatText(${entry.id}, 'work', 'insertUnorderedList')">
+                              <i class="bi bi-list-ul"></i>
+                        </button>
+                     </div>
+                     <div contenteditable="true" class="form-control" style="min-height: 100px;" id="work-desc-${entry.id}"
+                        oninput="updateWorkExperience(${entry.id}, 'description', this.innerHTML)">
+                        ${entry.description}
+                     </div>
+                  </div>
+            </div>
+         `;
+         document.getElementById('workExperienceList').insertAdjacentHTML('beforeend', html);
+      }
+
+      function updateWorkExperience(id, field, value) {
+         const entry = resumeData.workExperience.find(e => e.id === id);
+         if (entry) {
+            entry[field] = value;
+            updatePreview();
+         }
+      }
+
+      function deleteWorkExperience(id) {
+         resumeData.workExperience = resumeData.workExperience.filter(e => e.id !== id);
+         document.getElementById(`work-${id}`).remove();
+         updatePreview();
+      }
+
+      // Add Skill
+      function addSkill() {
+         const id = Date.now();
+         const entry = { id: id, name: '' };
+         
+         resumeData.skills.push(entry);
+         renderSkillForm(entry);
+         updatePreview();
+      }
+
+      function renderSkillForm(entry) {
+         const html = `
+            <div class="section-item d-flex align-items-center" id="skill-${entry.id}">
+                  <input type="text" class="form-control me-2" value="${entry.name}" placeholder="e.g., JavaScript, Python"
+                     onchange="updateSkill(${entry.id}, this.value)">
+                  <button class="btn btn-sm btn-danger" onclick="deleteSkill(${entry.id})">
+                     <i class="bi bi-trash"></i>
+                  </button>
+            </div>
+         `;
+         document.getElementById('skillsList').insertAdjacentHTML('beforeend', html);
+      }
+
+      function updateSkill(id, value) {
+         const entry = resumeData.skills.find(e => e.id === id);
+         if (entry) {
+            entry.name = value;
+            updatePreview();
+         }
+      }
+
+      function deleteSkill(id) {
+         resumeData.skills = resumeData.skills.filter(e => e.id !== id);
+         document.getElementById(`skill-${id}`).remove();
+         updatePreview();
+      }
+
+      // Add Project
+      function addProject() {
+         const id = Date.now();
+         const entry = {
+            id: id,
+            name: '',
+            startDate: '',
+            endDate: '',
+            description: ''
+         };
+         
+         resumeData.projects.push(entry);
+         renderProjectForm(entry);
+         updatePreview();
+      }
+
+      function renderProjectForm(entry) {
+         const html = `
+            <div class="section-item" id="project-${entry.id}">
+                  <button class="btn btn-sm btn-danger btn-delete" onclick="deleteProject(${entry.id})">
+                     <i class="bi bi-trash"></i>
+                  </button>
+                  <div class="mb-2">
+                     <label class="form-label">Project Name</label>
+                     <input type="text" class="form-control" value="${entry.name}"
+                        onchange="updateProject(${entry.id}, 'name', this.value)">
+                  </div>
+                  <div class="row mb-2">
+                     <div class="col-md-6">
+                        <label class="form-label">Start Date</label>
+                        <input type="month" class="form-control" value="${entry.startDate}"
+                              onchange="updateProject(${entry.id}, 'startDate', this.value)">
+                     </div>
+                     <div class="col-md-6">
+                        <label class="form-label">End Date</label>
+                        <input type="month" class="form-control" value="${entry.endDate}"
+                              onchange="updateProject(${entry.id}, 'endDate', this.value)">
+                     </div>
+                  </div>
+                  <div class="mb-2">
+                     <label class="form-label">Description</label>
+                     <div class="rich-text-toolbar">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="formatText(${entry.id}, 'project', 'bold')">
+                              <i class="bi bi-type-bold"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="formatText(${entry.id}, 'project', 'italic')">
+                              <i class="bi bi-type-italic"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="formatText(${entry.id}, 'project', 'insertUnorderedList')">
+                              <i class="bi bi-list-ul"></i>
+                        </button>
+                     </div>
+                     <div contenteditable="true" class="form-control" style="min-height: 100px;" id="project-desc-${entry.id}"
+                        oninput="updateProject(${entry.id}, 'description', this.innerHTML)">
+                        ${entry.description}
+                     </div>
+                  </div>
+            </div>
+         `;
+         document.getElementById('projectsList').insertAdjacentHTML('beforeend', html);
+      }
+
+      function updateProject(id, field, value) {
+         const entry = resumeData.projects.find(e => e.id === id);
+         if (entry) {
+            entry[field] = value;
+            updatePreview();
+         }
+      }
+
+      function deleteProject(id) {
+         resumeData.projects = resumeData.projects.filter(e => e.id !== id);
+         document.getElementById(`project-${id}`).remove();
+         updatePreview();
+      }
+
+      // Add Certification
+      function addCertification() {
+         const id = Date.now();
+         const entry = {
+            id: id,
+            name: '',
+            issuer: '',
+            date: ''
+         };
+         
+         resumeData.certifications.push(entry);
+         renderCertificationForm(entry);
+         updatePreview();
+      }
+
+      function renderCertificationForm(entry) {
+         const html = `
+            <div class="section-item" id="cert-${entry.id}">
+                  <button class="btn btn-sm btn-danger btn-delete" onclick="deleteCertification(${entry.id})">
+                     <i class="bi bi-trash"></i>
+                  </button>
+                  <div class="mb-2">
+                     <label class="form-label">Certification Name</label>
+                     <input type="text" class="form-control" value="${entry.name}"
+                        onchange="updateCertification(${entry.id}, 'name', this.value)">
+                  </div>
+                  <div class="mb-2">
+                     <label class="form-label">Issuing Organization</label>
+                     <input type="text" class="form-control" value="${entry.issuer}"
+                        onchange="updateCertification(${entry.id}, 'issuer', this.value)">
+                  </div>
+                  <div class="mb-2">
+                     <label class="form-label">Date Obtained</label>
+                     <input type="month" class="form-control" value="${entry.date}"
+                        onchange="updateCertification(${entry.id}, 'date', this.value)">
+                  </div>
+            </div>
+         `;
+         document.getElementById('certificationsList').insertAdjacentHTML('beforeend', html);
+      }
+
+      function updateCertification(id, field, value) {
+         const entry = resumeData.certifications.find(e => e.id === id);
+         if (entry) {
+            entry[field] = value;
+            updatePreview();
+         }
+      }
+
+      function deleteCertification(id) {
+         resumeData.certifications = resumeData.certifications.filter(e => e.id !== id);
+         document.getElementById(`cert-${id}`).remove();
+         updatePreview();
+      }
+
+      // Add Achievement
+      function addAchievement() {
+         const id = Date.now();
+         const entry = { id: id, description: '' };
+         
+         resumeData.achievements.push(entry);
+         renderAchievementForm(entry);
+         updatePreview();
+      }
+
+      function renderAchievementForm(entry) {
+         const html = `
+            <div class="section-item" id="achievement-${entry.id}">
+                  <button class="btn btn-sm btn-danger btn-delete" onclick="deleteAchievement(${entry.id})">
+                     <i class="bi bi-trash"></i>
+                  </button>
+                  <div class="mb-2">
+                     <label class="form-label">Achievement</label>
+                     <textarea class="form-control" rows="2" onchange="updateAchievement(${entry.id}, this.value)">${entry.description}</textarea>
+                  </div>
+            </div>
+         `;
+         document.getElementById('achievementsList').insertAdjacentHTML('beforeend', html);
+      }
+
+      function updateAchievement(id, value) {
+         const entry = resumeData.achievements.find(e => e.id === id);
+         if (entry) {
+            entry.description = value;
+            updatePreview();
+         }
+      }
+
+      function deleteAchievement(id) {
+         resumeData.achievements = resumeData.achievements.filter(e => e.id !== id);
+         document.getElementById(`achievement-${id}`).remove();
+         updatePreview();
+      }
+
+      // Add Language
+      function addLanguage() {
+         const id = Date.now();
+         const entry = { id: id, name: '', proficiency: '' };
+         
+         resumeData.languages.push(entry);
+         renderLanguageForm(entry);
+         updatePreview();
+      }
+
+      function renderLanguageForm(entry) {
+         const html = `
+            <div class="section-item" id="language-${entry.id}">
+                  <button class="btn btn-sm btn-danger btn-delete" onclick="deleteLanguage(${entry.id})">
+                     <i class="bi bi-trash"></i>
+                  </button>
+                  <div class="row">
+                     <div class="col-md-6 mb-2">
+                        <label class="form-label">Language</label>
+                        <input type="text" class="form-control" value="${entry.name}"
+                              onchange="updateLanguage(${entry.id}, 'name', this.value)">
+                     </div>
+                     <div class="col-md-6 mb-2">
+                        <label class="form-label">Proficiency</label>
+                        <select class="form-select" onchange="updateLanguage(${entry.id}, 'proficiency', this.value)">
+                              <option value="">Select...</option>
+                              <option value="Native" ${entry.proficiency === 'Native' ? 'selected' : ''}>Native</option>
+                              <option value="Fluent" ${entry.proficiency === 'Fluent' ? 'selected' : ''}>Fluent</option>
+                              <option value="Advanced" ${entry.proficiency === 'Advanced' ? 'selected' : ''}>Advanced</option>
+                              <option value="Intermediate" ${entry.proficiency === 'Intermediate' ? 'selected' : ''}>Intermediate</option>
+                              <option value="Basic" ${entry.proficiency === 'Basic' ? 'selected' : ''}>Basic</option>
+                        </select>
+                     </div>
+                  </div>
+            </div>
+         `;
+         document.getElementById('languagesList').insertAdjacentHTML('beforeend', html);
+      }
+
+      function updateLanguage(id, field, value) {
+         const entry = resumeData.languages.find(e => e.id === id);
+         if (entry) {
+            entry[field] = value;
+            updatePreview();
+         }
+      }
+
+      function deleteLanguage(id) {
+         resumeData.languages = resumeData.languages.filter(e => e.id !== id);
+         document.getElementById(`language-${id}`).remove();
+         updatePreview();
+      }
+
+      // Add Hobby
+      function addHobby() {
+         const id = Date.now();
+         const entry = { id: id, name: '' };
+         
+         resumeData.hobbies.push(entry);
+         renderHobbyForm(entry);
+         updatePreview();
+      }
+
+      function renderHobbyForm(entry) {
+         const html = `
+            <div class="section-item d-flex align-items-center" id="hobby-${entry.id}">
+                  <input type="text" class="form-control me-2" value="${entry.name}" placeholder="e.g., Photography, Reading"
+                     onchange="updateHobby(${entry.id}, this.value)">
+                  <button class="btn btn-sm btn-danger" onclick="deleteHobby(${entry.id})">
+                     <i class="bi bi-trash"></i>
+                  </button>
+            </div>
+         `;
+         document.getElementById('hobbiesList').insertAdjacentHTML('beforeend', html);
+      }
+
+      function updateHobby(id, value) {
+         const entry = resumeData.hobbies.find(e => e.id === id);
+         if (entry) {
+            entry.name = value;
+            updatePreview();
+         }
+      }
+
+      function deleteHobby(id) {
+         resumeData.hobbies = resumeData.hobbies.filter(e => e.id !== id);
+         document.getElementById(`hobby-${id}`).remove();
+         updatePreview();
+      }
+
+      // Rich text formatting
+      function formatText(id, section, command) {
+         const elementId = `${section}-desc-${id}`;
+         document.getElementById(elementId).focus();
+         document.execCommand(command, false, null);
+      }
+
+      // Format date for display
+      function formatDate(dateString) {
+         if (!dateString) return '';
+         const [year, month] = dateString.split('-');
+         const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+         return `${months[parseInt(month) - 1]} ${year}`;
+      }
+
+      // Update preview based on current template
+      function updatePreview() {
+         const preview = document.getElementById('resumePreview');
+         preview.className = `preview-container template-${currentTemplate}`;
+         
+         let html = generateHeader();
+         
+         if (resumeData.education.length > 0) html += generateEducationSection();
+         if (resumeData.workExperience.length > 0) html += generateWorkExperienceSection();
+         if (resumeData.skills.length > 0) html += generateSkillsSection();
+         if (resumeData.projects.length > 0) html += generateProjectsSection();
+         if (resumeData.certifications.length > 0) html += generateCertificationsSection();
+         if (resumeData.achievements.length > 0) html += generateAchievementsSection();
+         if (resumeData.languages.length > 0) html += generateLanguagesSection();
+         if (resumeData.hobbies.length > 0) html += generateHobbiesSection();
+         
+         preview.innerHTML = html || '<div class="empty-state"><i class="bi bi-file-earmark-text"></i><p>Start filling in your information to see the preview</p></div>';
+      }
+
+      function generateHeader() {
+         const { fullName, phone, email, address, linkedin, github, portfolio, profilePic } = resumeData.personal;
+         
+         let contactItems = [];
+         if (phone) contactItems.push(`<span class="contact-item"><i class="bi bi-telephone"></i> ${phone}</span>`);
+         if (email) contactItems.push(`<span class="contact-item"><i class="bi bi-envelope"></i> ${email}</span>`);
+         if (address) contactItems.push(`<span class="contact-item"><i class="bi bi-geo-alt"></i> ${address}</span>`);
+         if (linkedin) contactItems.push(`<span class="contact-item"><i class="bi bi-linkedin"></i> LinkedIn</span>`);
+         if (github) contactItems.push(`<span class="contact-item"><i class="bi bi-github"></i> GitHub</span>`);
+         if (portfolio) contactItems.push(`<span class="contact-item"><i class="bi bi-globe"></i> Portfolio</span>`);
+         
+         return `
+            <div class="resume-header">
+                  ${profilePic ? `<img src="${profilePic}" alt="Profile" class="profile-photo">` : ''}
+                  <h1>${fullName || 'Your Name'}</h1>
+                  <div class="contact-info">
+                     ${contactItems.join('')}
+                  </div>
+            </div>
+         `;
+      }
+
+      function generateEducationSection() {
+         let html = '<div class="resume-section"><h2 class="section-title">Education</h2>';
+         
+         resumeData.education.forEach(edu => {
+            const dateRange = `${formatDate(edu.startDate)} - ${formatDate(edu.endDate) || 'Present'}`;
+            html += `
+                  <div class="entry">
+                     <div class="entry-header">
+                        <div>
+                              <div class="entry-title">${edu.degree}</div>
+                              <div class="entry-subtitle">${edu.institution}</div>
+                        </div>
+                        <div class="entry-date">${dateRange}</div>
+                     </div>
+                     ${edu.description ? `<div class="entry-description">${edu.description}</div>` : ''}
+                  </div>
+            `;
+         });
+         
+         html += '</div>';
+         return html;
+      }
+
+      function generateWorkExperienceSection() {
+         let html = '<div class="resume-section"><h2 class="section-title">Work Experience</h2>';
+         
+         resumeData.workExperience.forEach(work => {
+            const dateRange = `${formatDate(work.startDate)} - ${formatDate(work.endDate) || 'Present'}`;
+            html += `
+                  <div class="entry">
+                     <div class="entry-header">
+                        <div>
+                              <div class="entry-title">${work.position}</div>
+                              <div class="entry-subtitle">${work.company}</div>
+                        </div>
+                        <div class="entry-date">${dateRange}</div>
+                     </div>
+                     ${work.description ? `<div class="entry-description">${work.description}</div>` : ''}
+                  </div>
+            `;
+         });
+         
+         html += '</div>';
+         return html;
+      }
+
+      function generateSkillsSection() {
+         let html = '<div class="resume-section"><h2 class="section-title">Skills</h2><div class="skills-grid">';
+         
+         resumeData.skills.forEach(skill => {
+            if (skill.name) {
+                  html += `<div class="skill-item">${skill.name}</div>`;
+            }
+         });
+         
+         html += '</div></div>';
+         return html;
+      }
+
+      function generateProjectsSection() {
+         let html = '<div class="resume-section"><h2 class="section-title">Projects</h2>';
+         
+         resumeData.projects.forEach(project => {
+            const dateRange = `${formatDate(project.startDate)} - ${formatDate(project.endDate) || 'Present'}`;
+            html += `
+                  <div class="entry">
+                     <div class="entry-header">
+                        <div class="entry-title">${project.name}</div>
+                        <div class="entry-date">${dateRange}</div>
+                     </div>
+                     ${project.description ? `<div class="entry-description">${project.description}</div>` : ''}
+                  </div>
+            `;
+         });
+         
+         html += '</div>';
+         return html;
+      }
+
+      function generateCertificationsSection() {
+         let html = '<div class="resume-section"><h2 class="section-title">Certifications</h2>';
+         
+         resumeData.certifications.forEach(cert => {
+            html += `
+                  <div class="entry">
+                     <div class="entry-header">
+                        <div>
+                              <div class="entry-title">${cert.name}</div>
+                              <div class="entry-subtitle">${cert.issuer}</div>
+                        </div>
+                        <div class="entry-date">${formatDate(cert.date)}</div>
+                     </div>
+                  </div>
+            `;
+         });
+         
+         html += '</div>';
+         return html;
+      }
+
+      function generateAchievementsSection() {
+         let html = '<div class="resume-section"><h2 class="section-title">Achievements</h2><ul>';
+         
+         resumeData.achievements.forEach(achievement => {
+            if (achievement.description) {
+                  html += `<li>${achievement.description}</li>`;
+            }
+         });
+         
+         html += '</ul></div>';
+         return html;
+      }
+
+      function generateLanguagesSection() {
+         let html = '<div class="resume-section"><h2 class="section-title">Languages</h2>';
+         
+         resumeData.languages.forEach(lang => {
+            if (lang.name) {
+                  html += `<div class="entry"><strong>${lang.name}</strong>${lang.proficiency ? ` - ${lang.proficiency}` : ''}</div>`;
+            }
+         });
+         
+         html += '</div>';
+         return html;
+      }
+
+      function generateHobbiesSection() {
+         let html = '<div class="resume-section"><h2 class="section-title">Hobbies & Interests</h2><div class="skills-grid">';
+         
+         resumeData.hobbies.forEach(hobby => {
+            if (hobby.name) {
+                  html += `<div class="skill-item">${hobby.name}</div>`;
+            }
+         });
+         
+         html += '</div></div>';
+         return html;
+      }
+
+      // Download as PDF
+      function downloadPDF() {
+         const element = document.getElementById('resumePreview');
+         const opt = {
+            margin: 0,
+            filename: `${resumeData.personal.fullName || 'resume'}_resume.pdf`,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+         };
+         
+         html2pdf().set(opt).from(element).save();
+      }
+
+      // Clear all data
+      function clearAll() {
+         if (confirm('Are you sure you want to clear all data? This action cannot be undone.')) {
+            resumeData = {
+                  personal: {
+                     fullName: '', phone: '', email: '', address: '',
+                     linkedin: '', github: '', portfolio: '', profilePic: ''
+                  },
+                  education: [],
+                  workExperience: [],
+                  skills: [],
+                  projects: [],
+                  certifications: [],
+                  achievements: [],
+                  languages: [],
+                  hobbies: []
+            };
+            
+            // Clear all form fields
+            document.getElementById('fullName').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('address').value = '';
+            document.getElementById('linkedin').value = '';
+            document.getElementById('github').value = '';
+            document.getElementById('portfolio').value = '';
+            document.getElementById('profilePicPreview').src = 'https://via.placeholder.com/150';
+            
+            // Clear all section lists
+            document.getElementById('educationList').innerHTML = '';
+            document.getElementById('workExperienceList').innerHTML = '';
+            document.getElementById('skillsList').innerHTML = '';
+            document.getElementById('projectsList').innerHTML = '';
+            document.getElementById('certificationsList').innerHTML = '';
+            document.getElementById('achievementsList').innerHTML = '';
+            document.getElementById('languagesList').innerHTML = '';
+            document.getElementById('hobbiesList').innerHTML = '';
+            
+            updatePreview();
+         }
+      }
+    </script>
+</body>
+</html>
